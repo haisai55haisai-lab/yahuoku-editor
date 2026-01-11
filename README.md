@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ヤフオク商品説明文エディタ
 
-## Getting Started
+2026年1月時点のヤフオクの仕様に準拠した、商品説明文作成ツールです。
 
-First, run the development server:
+## 起動方法
+
+### 方法1: ダブルクリックで起動（推奨）
+
+1. `start.command` ファイルをダブルクリック
+2. ブラウザで http://localhost:3000 が自動的に開きます
+
+### 方法2: ターミナルから起動
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 主な機能
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### ビジュアルエディタ
+- HTMLの知識がなくても直感的に編集可能
+- リアルタイムプレビュー
+- プレビュー⇔編集モードの切り替え
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 書式設定
+- **元に戻す/やり直す**: Undo/Redo機能
+- **太字・斜体**: テキスト装飾
+- **文字サイズ**: 6段階のサイズ変更
+- **文字色**: カラーピッカーで自由に設定
+- **背景色**: テキストの背景色を設定
+- **テキスト配置**: 左・中央・右揃え
 
-## Learn More
+### パーツ挿入
 
-To learn more about Next.js, take a look at the following resources:
+#### 基本パーツ
+- **画像**: HTTPS URLで画像を挿入
+- **リンク**: 外部リンクを作成
+- **区切り線**: セクション分けの水平線
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+#### 装飾枠（4種類）
+- **ピンク枠**: 重要なメッセージ用
+- **注意枠（オレンジ）**: 注意事項用
+- **青枠**: お知らせ・ポイント用
+- **緑枠**: チェックポイント・安心情報用
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+#### 構造パーツ
+- **見出し**: 下線付き大見出し
+- **小見出し**: 左ボーダー付き小見出し
+- **表**: 2列の表テンプレート
+- **リスト**: 箇条書きリスト
 
-## Deploy on Vercel
+### バリデーション機能
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+リアルタイムで以下をチェック：
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **文字数制限**: 25,000文字以内
+2. **タグ制限**: ヤフオクで許可されているタグのみ使用可能
+   - 許可タグ: div, span, p, br, hr, table, tr, td, th, tbody, b, i, u, font, strong, center, h3-h6, ul, ol, li, a, img
+3. **画像/リンク制限**: すべてのURLがhttps://で始まることを確認
+
+### HTML処理機能
+
+- **CSS変換**: `<style>`タグ内のCSSをインラインスタイルに自動変換
+- **圧縮**: 不要な空白や改行を削除してコンパクト化
+- **コピー**: ワンクリックでクリップボードにコピー
+
+### ステータスバー
+
+- 現在の文字数表示（上限に近づくと警告色に変化）
+- エラー・警告の件数表示
+- 検証OKインジケーター
+
+## 技術スタック
+
+- **Framework**: Next.js 16 (App Router)
+- **Styling**: Tailwind CSS
+- **Libraries**:
+  - juice (CSSインライン化)
+  - lucide-react (アイコン)
+
+## 開発者向け
+
+### ビルド
+```bash
+npm run build
+```
+
+### 本番環境での起動
+```bash
+npm start
+```
+
+## 注意事項
+
+- 画像URLは必ず `https://` で始まる必要があります
+- ヤフオクの仕様は変更される可能性がありますので、最新の仕様をご確認ください
